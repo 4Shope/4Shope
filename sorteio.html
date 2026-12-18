@@ -21,7 +21,7 @@ a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:26px 20px 60px}.top{d
 <section class="stats"><div class="stat"><strong id="totalPeople">0</strong><span>Participantes cadastrados</span></div><div class="stat"><strong id="totalNumbers">0</strong><span>Números ativos</span></div><div class="stat"><strong id="nextNumber">0001</strong><span>Próximo número disponível</span></div></section>
 <div class="grid">
 <section class="card"><h2 id="formTitle">Cadastrar participante</h2><p class="muted">Informe os dados e quantos números da sorte a pessoa ganhou.</p>
-<form id="personForm"><input id="personId" type="hidden"><div class="formgrid"><div class="wide"><label for="personName">Nome completo</label><input class="field" id="personName" maxlength="100" required placeholder="Nome da pessoa"></div><div><label for="personHandle">Perfil do Instagram</label><input class="field" id="personHandle" maxlength="50" placeholder="@usuario"></div><div><label for="personQty">Novos números</label><input class="field" id="personQty" type="number" min="0" max="500" value="1" required></div></div><div class="actions"><button class="btn primary" type="submit" id="savePerson">Salvar participante</button><button class="btn hidden" type="button" id="cancelEdit">Cancelar edição</button></div></form><div id="formStatus" class="status" role="status"></div></section>
+<form id="personForm"><input id="personId" type="hidden"><div class="formgrid"><div class="wide"><label for="personName">Nome completo</label><input class="field" id="personName" maxlength="100" required placeholder="Nome da pessoa"></div><div><label for="personHandle">Perfil do Instagram</label><input class="field" id="personHandle" maxlength="50" placeholder="@usuario"></div><div><label for="personQty">Novos números</label><input class="field" id="personQty" type="number" min="0" max="400" value="1" required></div></div><div class="actions"><button class="btn primary" type="submit" id="savePerson">Salvar participante</button><button class="btn hidden" type="button" id="cancelEdit">Cancelar edição</button></div></form><div id="formStatus" class="status" role="status"></div></section>
 <section class="card"><h2>Realizar sorteio</h2><p class="muted">Escolha quantos números vencedores deseja sortear. Cada número é único e pertence a um participante.</p><label for="winnerQty">Quantidade de ganhadores</label><input class="field" id="winnerQty" type="number" min="1" max="100" value="1"><button class="btn primary" id="drawBtn" type="button">Iniciar sorteio · 5 segundos</button><div id="drawStatus" class="status" role="status"></div><div id="drawResult" class="drawbox hidden" aria-live="polite"><div class="eyebrow">RESULTADO DO SORTEIO</div><div id="countdown" class="count">5</div><div id="winners" class="winner-list hidden"></div></div></section>
 </div>
 <section class="card" style="margin-top:16px"><h2>Participantes e números da sorte</h2><p class="muted">Pesquise por nome ou @ para editar o cadastro ou adicionar números.</p><div class="searchline"><input id="search" class="field" type="search" placeholder="Pesquisar participante…"><button id="refresh" class="btn" type="button">Atualizar</button></div><div id="peopleList" class="list"></div><div id="listStatus" class="status" role="status"></div></section>
@@ -57,6 +57,7 @@ async function refreshAll(){
  ]);
  people=p.docs.map(x=>({id:x.id,...x.data()}));
  allNumbers=n.docs.map(x=>({id:x.id,...x.data()}));
+ window._draws=d.docs.map(x=>({id:x.id,...x.data()}));
  $('totalPeople').textContent=people.length;
  $('totalNumbers').textContent=allNumbers.filter(x=>x.active!==false).length;
  $('nextNumber').textContent=pad(m.exists()?Number(m.data().nextNumber||1):1);
@@ -78,7 +79,7 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 $('search').oninput=renderPeople;$('refresh').onclick=async()=>{try{await refreshAll();say('listStatus','Dados atualizados.')}catch(e){say('listStatus','Falha ao atualizar.',true)}};
 $('personForm').onsubmit=async e=>{
  e.preventDefault();const id=$('personId').value,name=$('personName').value.trim(),handle=$('personHandle').value.trim(),qty=Number($('personQty').value);
- if(!name||!Number.isInteger(qty)||qty<0||qty>500){say('formStatus','Confira o nome e a quantidade.',true);return}
+ if(!name||!Number.isInteger(qty)||qty<0||qty>400){say('formStatus','Confira o nome e a quantidade.',true);return}
  $('savePerson').disabled=true;
  try{
   if(id){
@@ -115,7 +116,7 @@ $('cancelEdit').onclick=resetForm;
 $('peopleList').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;const p=people.find(x=>x.id===(b.dataset.edit||b.dataset.add||b.dataset.delete||b.dataset.removeNumber));if(!p)return;
  if(b.dataset.edit){$('personId').value=p.id;$('personName').value=p.name;$('personHandle').value=p.handle||'';$('personQty').value=0;$('formTitle').textContent='Editar participante';$('savePerson').textContent='Salvar alterações';$('cancelEdit').classList.remove('hidden');$('personForm').scrollIntoView({behavior:'smooth'});return}
- if(b.dataset.add){const qty=Number(prompt('Quantos novos números deseja adicionar?'));if(!Number.isInteger(qty)||qty<1||qty>500)return;try{await addNumbers(p.id,qty);await refreshAll();say('listStatus',qty+' número(s) adicionado(s).')}catch(err){say('listStatus',err.message||'Falha ao adicionar.',true)}return}
+ if(b.dataset.add){const qty=Number(prompt('Quantos novos números deseja adicionar?'));if(!Number.isInteger(qty)||qty<1||qty>400)return;try{await addNumbers(p.id,qty);await refreshAll();say('listStatus',qty+' número(s) adicionado(s).')}catch(err){say('listStatus',err.message||'Falha ao adicionar.',true)}return}
  if(b.dataset.removeNumber){const nums=allNumbers.filter(n=>n.participantId===p.id&&n.active!==false);if(!nums.length){say('listStatus','Este perfil não possui números ativos.',true);return}const chosen=prompt('Digite o número exato que deseja excluir:\n'+nums.map(n=>n.number).join(', '));if(!chosen)return;const target=nums.find(n=>n.number===chosen.trim());if(!target){say('listStatus','Número não encontrado.',true);return}askPassword('Excluir o número '+target.number+'?',async()=>{const batch=writeBatch(db);batch.delete(doc(db,'raffleNumbers',target.id));batch.update(doc(db,'raffleParticipants',p.id),{numberCount:Math.max(0,nums.length-1),updatedAt:serverTimestamp()});await batch.commit();await refreshAll();say('listStatus','Número excluído.')});return}
  if(b.dataset.delete){askPassword('Excluir o perfil e todos os seus números?',async()=>{const nums=allNumbers.filter(n=>n.participantId===p.id);for(let i=0;i<nums.length;i+=400){const batch=writeBatch(db);nums.slice(i,i+400).forEach(n=>batch.delete(doc(db,'raffleNumbers',n.id)));if(i===0)batch.delete(doc(db,'raffleParticipants',p.id));await batch.commit()}if(!nums.length)await deleteDoc(doc(db,'raffleParticipants',p.id));await refreshAll();say('listStatus','Perfil excluído.')})}
 };
