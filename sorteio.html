@@ -1,190 +1,121 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111111">
-<title>4Shope — Sistema de Sorteios</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101010">
+<title>4Shope • Sorteios</title><link rel="icon" href="favicon.svg">
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#222;--line:#303030;--text:#f5f5f5;--muted:#a5a5a5;--accent:#e8c77a;--danger:#d66b6b;--ok:#78bd91}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#292319 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:26px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:130px;max-height:54px;object-fit:contain}.brand small{display:block;color:var(--muted);letter-spacing:.14em;font-size:10px}.top-actions{display:flex;gap:10px;flex-wrap:wrap}.btn,.small{border:1px solid var(--line);border-radius:12px;padding:11px 16px;background:#242424;color:var(--text);font-weight:650;text-decoration:none;cursor:pointer}.btn.primary{background:var(--accent);border-color:var(--accent);color:#17130a}.btn.danger{border-color:#633737;color:#ffb0b0}.btn:disabled{opacity:.45;cursor:not-allowed}.hero{margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:750}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:8px 0}.hero p,.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat,.card{background:linear-gradient(145deg,#1d1d1d,#151515);border:1px solid var(--line);border-radius:18px;padding:19px}.stat strong{font-size:30px;display:block}.stat span{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card h2{font-size:18px;margin:0 0 5px}.card p{margin:0 0 16px}.field{width:100%;background:#101010;border:1px solid #383838;border-radius:10px;color:var(--text);padding:12px 13px;margin:6px 0 13px;font:inherit}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}label{font-size:12px;color:#c9c9c9;font-weight:650}.actions{display:flex;gap:9px;flex-wrap:wrap}.searchline{display:flex;gap:10px;align-items:center}.searchline .field{margin-bottom:12px}.list{display:grid;gap:9px;margin-top:12px}.person{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#111;border:1px solid var(--line);border-radius:12px}.person b{display:block}.person small{color:var(--muted)}.person-actions{display:flex;gap:7px;flex-wrap:wrap}.small{padding:7px 10px;font-size:12px}.numbers{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.number{border:1px solid #51462e;color:#f0d99c;border-radius:8px;padding:4px 8px;font:12px ui-monospace,monospace}.status{min-height:24px;margin:12px 0;color:var(--ok);font-size:13px}.status.error{color:#ff9c9c}.hidden{display:none!important}.drawbox{text-align:center;padding:28px 15px;border:1px solid #594b2c;border-radius:16px;background:radial-gradient(ellipse at center,#3a3020,#191714 70%);margin-top:14px}.count{font-size:clamp(48px,12vw,88px);font-weight:850;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}.winner{font-size:clamp(22px,5vw,32px);font-weight:800;margin:8px 0}.winner-list{display:grid;gap:9px;text-align:left;margin-top:18px}.winner-item{background:#111;border:1px solid #55482d;border-radius:12px;padding:13px}.winner-item strong{font:700 22px ui-monospace,monospace;color:var(--accent)}.history{display:grid;gap:8px}.history-item{padding:11px;border:1px solid var(--line);border-radius:10px;background:#111}.foot{color:#777;text-align:center;font-size:11px;margin-top:28px}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:10}.modalbox{width:min(420px,100%);background:#1b1b1b;border:1px solid #444;border-radius:18px;padding:22px}.modalbox h2{margin:0 0 6px}.notice{padding:14px;border:1px solid #66562f;border-radius:12px;background:#2b2418;color:#f4dfa8;margin:15px 0;font-size:13px}
-@media(max-width:760px){.wrap{padding:18px 13px 40px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.stat span{font-size:11px}.brand img{width:105px}.top{align-items:flex-start}.person{align-items:flex-start;flex-direction:column}.person-actions{width:100%}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
-
-/* Mobile-first navigation and focused task screens */
-@media(max-width:760px){
- body{background:#101010;padding-bottom:90px}
- .wrap{max-width:520px;padding:12px 14px 28px}
- .top{position:sticky;top:0;z-index:8;background:#101010;padding:10px 0;margin:0 0 18px}
- .top-actions a{display:none}
- .hero p,.notice{display:none}
- .hero h1{font-size:27px}
- .grid{display:block}
- .grid>.card{margin-bottom:14px}
- .stats{grid-template-columns:1fr 1fr;gap:8px}
- .stat{padding:12px}.stat strong{font-size:25px}
- .card{padding:15px;border-radius:16px}
- .mobile-nav{position:fixed;z-index:12;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#191919;border-top:1px solid #333;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
- .mobile-nav button{background:none;border:0;color:#999;font-size:10px;padding:5px 0}
- .mobile-nav button span{display:block;font-size:20px;margin-bottom:2px}
- .mobile-nav button.active{color:#e8c77a}
- body.draw-mode{padding:0;background:#080808}
- body.draw-mode .wrap{max-width:none;padding:0}
- body.draw-mode .top,body.draw-mode .hero,body.draw-mode .notice,body.draw-mode .stats,body.draw-mode .grid>.card:first-child,body.draw-mode .wrap>main>section.card,body.draw-mode .mobile-nav{display:none!important}
- body.draw-mode .grid{display:block;margin:0}
- body.draw-mode .grid>.card:nth-child(2){border:0;border-radius:0;min-height:100dvh;margin:0;padding:12vh 18px;background:#080808;display:flex;flex-direction:column;justify-content:center;text-align:center}
- body.draw-mode .grid>.card:nth-child(2)>h2,body.draw-mode .grid>.card:nth-child(2)>p,body.draw-mode .grid>.card:nth-child(2)>label{display:none}
- body.draw-mode .draw-brand{display:flex;flex-direction:column;align-items:center;gap:9px;margin:0 auto 42px}body.draw-mode .draw-brand img{width:145px;height:65px;object-fit:contain}body.draw-mode .draw-brand b{font-size:22px;letter-spacing:.15em}body.draw-mode .draw-brand small{font-size:10px;letter-spacing:.25em;color:#999}body.draw-mode #winnerQty{max-width:110px;margin:20px auto;text-align:center;font-size:20px}
- body.draw-mode #drawBtn{max-width:300px;margin:0 auto}
- body.draw-mode #drawResult{border:0;background:transparent}
- body.draw-mode #countdown{font-size:clamp(90px,25vw,150px)}
- body.draw-mode #winners{font-size:22px}
-}
-.mobile-hidden{display:none!important}</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top"><div class="brand"><img src="logo-light.webp" alt="4Shope"><div><small>ÁREA ADMINISTRATIVA</small><b>Sistema de sorteios</b></div></div><div class="top-actions"><a class="btn" href="admin.html">← Painel administrativo</a><button class="btn" id="logout">Sair</button></div></header>
-<div id="authWait" class="card">Verificando seu acesso administrativo…</div>
-<main id="app" class="hidden">
-<section class="hero"><div class="eyebrow">4SHOPE • CONTROLE DE PARTICIPANTES</div><h1>Central de sorteios</h1><p>Cadastre participantes, controle os números da sorte e realize o sorteio em um só lugar.</p></section>
-<div class="notice">Os dados deste painel são privados e acessíveis somente pela conta administrativa autorizada da 4Shope.</div>
-<section class="stats"><div class="stat"><strong id="totalPeople">0</strong><span>Participantes cadastrados</span></div><div class="stat"><strong id="totalNumbers">0</strong><span>Números ativos</span></div><div class="stat"><strong id="nextNumber">0001</strong><span>Próximo número disponível</span></div></section>
-<div class="grid">
-<section class="card"><h2 id="formTitle">Cadastrar participante</h2><p class="muted">Informe os dados e quantos números da sorte a pessoa ganhou.</p>
-<form id="personForm"><input id="personId" type="hidden"><div class="formgrid"><div class="wide"><label for="personName">Nome completo</label><input class="field" id="personName" maxlength="100" required placeholder="Nome da pessoa"></div><div><label for="personHandle">Perfil do Instagram</label><input class="field" id="personHandle" maxlength="50" placeholder="@usuario"></div><div><label for="personQty">Novos números</label><input class="field" id="personQty" type="number" min="0" max="400" value="1" required></div></div><div class="actions"><button class="btn primary" type="submit" id="savePerson">Salvar participante</button><button class="btn hidden" type="button" id="cancelEdit">Cancelar edição</button></div></form><div id="formStatus" class="status" role="status"></div></section>
-<section class="card"><div class="draw-brand"><img src="logo-light.webp" alt="4Shope"><b>4SHOPE</b><small>SORTEADOR OFICIAL</small></div><h2>Realizar sorteio</h2><p class="muted">Escolha quantos números vencedores deseja sortear. Cada número é único e pertence a um participante.</p><label for="winnerQty">Quantidade de ganhadores</label><input class="field" id="winnerQty" type="number" min="1" max="100" value="1"><button class="btn primary" id="drawBtn" type="button">Iniciar sorteio · 5 segundos</button><div id="drawStatus" class="status" role="status"></div><div id="drawResult" class="drawbox hidden" aria-live="polite"><div class="eyebrow">RESULTADO DO SORTEIO</div><div id="countdown" class="count">5</div><div id="winners" class="winner-list hidden"></div></div></section>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--line:#333;--txt:#f6f4ef;--muted:#9d9a93;--gold:#e6c77e;--red:#df8585;--green:#8ac99f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:560px;min-height:100dvh;margin:auto;padding-bottom:calc(78px + env(safe-area-inset-bottom))}.top{height:68px;position:sticky;top:0;z-index:5;background:#111;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 17px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:88px;height:42px;object-fit:contain}.brand small{font-size:9px;letter-spacing:.16em;color:var(--muted)}.top button{background:#222;border:1px solid var(--line);color:#eee;border-radius:10px;padding:9px 12px}.page{display:none;padding:22px 16px 28px}.page.active{display:block}.kicker{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800}.heading{font-size:27px;line-height:1.15;letter-spacing:-.04em;margin:7px 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.field{display:block;width:100%;background:#101010;border:1px solid #3b3b3b;border-radius:11px;color:#fff;padding:13px;margin:7px 0 15px;outline:none}.field:focus{border-color:var(--gold)}label{display:block;font-size:12px;font-weight:700;color:#d4d0c8}.btn{border:1px solid var(--line);background:#272727;color:#f4f4f4;border-radius:11px;padding:12px 14px;font-weight:700}.btn.primary{background:var(--gold);color:#18140b;border-color:var(--gold)}.btn.danger{border-color:#694040;color:#ffb1b1}.btn.full{width:100%}.btn.small{padding:8px 10px;font-size:11px}.btn:disabled{opacity:.5}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.stat{background:#1b1b1b;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:25px}.stat small{color:var(--muted);font-size:11px}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:#191919;border-top:1px solid #383838;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.tabs button{background:none;border:0;color:#92908a;font-size:10px;padding:5px 0}.tabs button span{display:block;font-size:20px;margin-bottom:2px}.tabs button.active{color:var(--gold)}.list{display:grid;gap:9px}.item{background:#151515;border:1px solid var(--line);border-radius:13px;padding:13px}.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.item b{font-size:14px}.muted{color:var(--muted);font-size:11px}.pill{font-size:10px;border:1px solid #5a4c2e;color:var(--gold);border-radius:30px;padding:4px 8px;white-space:nowrap}.pill.done{border-color:#345b43;color:#9ed5ae}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.status{font-size:12px;min-height:18px;margin-top:8px;color:var(--green)}.status.error{color:#ff9d9d}.search{margin-bottom:12px}.search .field{margin:0}.numbergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.number{background:#171717;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px}.number strong{display:block;color:var(--gold);font:700 16px ui-monospace,monospace}.number small{display:block;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}.modal{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:18px}.modalbox{width:min(420px,100%);background:#202020;border:1px solid #444;border-radius:17px;padding:18px}.hidden{display:none!important}.historyrow{border-bottom:1px solid var(--line);padding:12px 0}.historyrow:last-child{border:0}.historyrow p{font-size:12px;color:var(--muted);margin:5px 0 0}
+#stage{position:fixed;inset:0;z-index:30;background:#080808;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}#stage.open{display:flex}.stagebrand{display:flex;align-items:center;flex-direction:column;gap:9px;margin-bottom:7vh}.stagebrand img{width:170px;height:76px;object-fit:contain}.stagebrand b{font-size:21px;letter-spacing:.18em}.stagebrand small{font-size:9px;letter-spacing:.28em;color:#aaa}.stagecaption{font-size:11px;letter-spacing:.22em;color:#aaa}.stagenum{font:900 clamp(90px,27vw,150px)/1 ui-monospace,monospace;color:var(--gold);margin:24px 0;text-shadow:0 0 42px #e6c77e22}.stagewinner{font-size:clamp(25px,7vw,38px);font-weight:850;margin:18px 0 7px;padding:0 15px}.stagehandle{color:#bbb;font-size:14px}.stageclose{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);opacity:.14;background:#222;border:1px solid #555;color:#fff;padding:9px 13px;border-radius:9px}
+@media(min-width:700px){body{background:#080808}.app{box-shadow:0 0 50px #000}}
+</style></head><body>
+<div class="app">
+<header class="top" id="topbar"><div class="brand"><img src="logo-light.webp" alt="4Shope"><small>SORTEIOS</small></div><button id="backAdmin">Painel ↗</button></header>
+<div id="authWait" class="page active"><div class="empty">Verificando acesso…</div></div>
+<div id="authError" class="page"><div class="empty">Acesso não autorizado.<br><a href="admin.html">Voltar ao painel</a></div></div>
+<main id="main" class="hidden">
+<section class="page active" id="p-campaigns">
+<div class="kicker">4SHOPE · ADMINISTRAÇÃO</div><h1 class="heading">Campanhas</h1><p class="sub">Crie e gerencie cada sorteio separadamente.</p>
+<div class="card"><label for="campaignName">Nome da nova campanha</label><input id="campaignName" class="field" maxlength="90" placeholder="Ex.: Sorteio de Natal"><button id="createCampaign" class="btn primary full">＋ Criar campanha</button><div id="campaignStatus" class="status"></div></div>
+<div id="campaignList" class="list"></div>
+</section>
+<section class="page" id="p-participants">
+<div class="kicker">CADASTROS</div><h1 class="heading">Participantes</h1><p class="sub" id="activeCampaignLabel">Selecione uma campanha.</p>
+<div class="card"><h3 id="personFormTitle" style="margin:0 0 13px">Adicionar participante</h3><form id="personForm"><input id="personId" type="hidden"><label for="personName">Nome completo</label><input id="personName" class="field" required maxlength="100" placeholder="Nome da pessoa"><label for="personHandle">Instagram</label><input id="personHandle" class="field" maxlength="60" placeholder="@usuario"><label for="personQty">Quantidade de novos números</label><input id="personQty" class="field" type="number" min="1" max="400" value="1" required><button id="savePerson" class="btn primary full">Salvar participante</button><button id="cancelEdit" type="button" class="btn full hidden" style="margin-top:8px">Cancelar edição</button><div id="personStatus" class="status"></div></form></div>
+<div class="search"><input id="peopleSearch" class="field" placeholder="Pesquisar nome ou @"></div><div id="peopleList" class="list"></div>
+</section>
+<section class="page" id="p-numbers">
+<div class="kicker">CONTROLE</div><h1 class="heading">Números da sorte</h1><p class="sub">Lista da campanha selecionada.</p>
+<div class="search"><input id="numbersSearch" class="field" placeholder="Buscar número, nome ou @"></div><div class="muted" id="numbersCount"></div><div id="numbersList" class="numbergrid"></div>
+</section>
+<section class="page" id="p-draw">
+<div class="kicker">SORTEADOR</div><h1 class="heading">Realizar sorteio</h1><p class="sub">A tela de gravação não mostra controles administrativos.</p>
+<div class="card"><div class="muted" id="drawCampaignName"></div><label for="winnerQty">Quantidade de ganhadores</label><input id="winnerQty" class="field" type="number" min="1" max="100" value="1"><button id="openStage" class="btn primary full">Abrir sorteador</button><div id="drawStatus" class="status"></div></div>
+</section>
+<section class="page" id="p-results">
+<div class="kicker">REGISTROS</div><h1 class="heading">Resultados</h1><p class="sub">Vencedores salvos na nuvem.</p>
+<div class="row" style="margin-bottom:12px"><button id="completeCampaign" class="btn primary full">Marcar campanha concluída</button></div><div id="resultsList" class="list"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">Limpar campanha</h3><p class="muted">Apaga permanentemente participantes, números e resultados desta campanha.</p><button id="clearCampaign" class="btn danger full">Apagar todos os dados da campanha</button></div>
+</section>
+</main>
+<nav id="tabs" class="tabs hidden">
+<button data-page="campaigns" class="active"><span>▣</span>Campanhas</button><button data-page="participants"><span>♙</span>Participantes</button><button data-page="numbers"><span>▦</span>Números</button><button data-page="draw"><span>✦</span>Sortear</button><button data-page="results"><span>🏆</span>Resultados</button>
+</nav>
+<div id="confirmModal" class="modal hidden"><div class="modalbox"><h3 id="modalTitle" style="margin:0 0 7px">Confirmar</h3><p id="modalText" class="muted"></p><form id="confirmForm"><label for="confirmPassword">Senha de confirmação</label><input id="confirmPassword" class="field" type="password" inputmode="numeric" required placeholder="Senha"><div class="row"><button class="btn primary" type="submit">Confirmar</button><button class="btn" id="cancelConfirm" type="button">Cancelar</button></div><div id="confirmStatus" class="status error"></div></form></div></div>
 </div>
-<section class="card" style="margin-top:16px"><h2>Participantes e números da sorte</h2><p class="muted">Pesquise por nome ou @ para editar o cadastro ou adicionar números.</p><div class="searchline"><input id="search" class="field" type="search" placeholder="Pesquisar participante…"><button id="refresh" class="btn" type="button">Atualizar</button></div><div id="peopleList" class="list"></div><div id="listStatus" class="status" role="status"></div></section>
-<section class="card" style="margin-top:16px"><h2>Histórico de sorteios</h2><p class="muted">Os resultados ficam registrados para consulta.</p><div id="drawHistory" class="history"></div></section>
-</main><nav class="mobile-nav" id="mobileNav"><button data-screen="home" class="active"><span>⌂</span>Início</button><button data-screen="add"><span>＋</span>Adicionar</button><button data-screen="people"><span>♙</span>Perfis</button><button data-screen="numbers"><span>▦</span>Números</button><button data-screen="draw"><span>✦</span>Sortear</button></nav>
-<div id="authError" class="card hidden"><h2>Acesso não autorizado</h2><p class="muted">Entre primeiro no painel administrativo da 4Shope com sua conta autorizada e abra esta página novamente.</p><a class="btn primary" href="admin.html">Ir para o painel</a></div>
-<div id="passwordModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="passwordTitle"><div class="modalbox"><h2 id="passwordTitle">Confirmar ação</h2><p class="muted" id="passwordText">Digite a senha para continuar.</p><form id="passwordForm"><input class="field" id="actionPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" required><div class="actions"><button class="btn primary" type="submit">Confirmar</button><button class="btn" type="button" id="cancelPassword">Cancelar</button></div></form><div id="passwordStatus" class="status error"></div></div></div>
+<div id="stage">
+<div class="stagebrand"><img src="logo-light.webp" alt="4Shope"><b>4SHOPE</b><small>SORTEADOR OFICIAL</small></div>
+<div class="stagecaption" id="stageCaption">PREPARE-SE</div><div class="stagenum" id="stageNumber">5</div><div class="stagecaption" id="stageSub">O RESULTADO ESTÁ CHEGANDO</div><div id="stageWinner" class="stagewinner hidden"></div><div id="stageHandle" class="stagehandle hidden"></div><button id="closeStage" class="stageclose">Fechar</button>
 </div>
 <script type="module">
 import {firebaseConfig} from './firebase-config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {getAuth,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import {getFirestore,collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,addDoc,query,where,orderBy,runTransaction,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,collection,doc,getDoc,getDocs,addDoc,setDoc,updateDoc,deleteDoc,query,where,orderBy,runTransaction,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const ADMIN_UID='h8B5xEGJYSV5sBUMgfAyfPtc40j2';
-const appFirebase=initializeApp(firebaseConfig),auth=getAuth(appFirebase),db=getFirestore(appFirebase);
-const $=id=>document.getElementById(id),pad=n=>String(n).padStart(4,'0');
-let people=[],allNumbers=[],pendingAction=null;
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),$=id=>document.getElementById(id),pad=n=>String(n).padStart(4,'0');
+let campaigns=[],activeCampaign=null,people=[],numbers=[],draws=[],pending=null,stageRunning=false,stageTimer=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',error)};
-const fmtDate=v=>{try{return v?.toDate?v.toDate().toLocaleString('pt-BR'):new Date(v).toLocaleString('pt-BR')}catch{return ''}};
-onAuthStateChanged(auth,async user=>{
- $('authWait').classList.add('hidden');
- if(!user||user.uid!==ADMIN_UID){$('authError').classList.remove('hidden');return}
- $('app').classList.remove('hidden');
- try{await refreshAll();mobileScreen('home')}catch(e){console.error(e);say('listStatus','Não foi possível carregar os dados. Confira as regras do Firestore.',true)}
-});
-$('logout').onclick=()=>signOut(auth).then(()=>location.href='admin.html');
-async function refreshAll(){
- const [p,n,m,d]=await Promise.all([
-  getDocs(query(collection(db,'raffleParticipants'),orderBy('name'))),
-  getDocs(query(collection(db,'raffleNumbers'),orderBy('number'))),
-  getDoc(doc(db,'raffleMeta','counter')),
-  getDocs(query(collection(db,'raffleDraws'),orderBy('createdAt','desc')))
- ]);
- people=p.docs.map(x=>({id:x.id,...x.data()}));
- allNumbers=n.docs.map(x=>({id:x.id,...x.data()}));
- window._draws=d.docs.map(x=>({id:x.id,...x.data()}));
- $('totalPeople').textContent=people.length;
- $('totalNumbers').textContent=allNumbers.filter(x=>x.active!==false).length;
- $('nextNumber').textContent=pad(m.exists()?Number(m.data().nextNumber||1):1);
- renderPeople();renderHistory();
+const campaignId=()=>activeCampaign?.id;
+function showPage(name){if(!activeCampaign&&name!=='campaigns'){name='campaigns'}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('p-'+name).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='participants')renderPeople();if(name==='numbers')renderNumbers();if(name==='results')renderResults();window.scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
+$('backAdmin').onclick=()=>location.href='admin.html';
+onAuthStateChanged(auth,async user=>{ $('authWait').classList.remove('active');if(!user||user.uid!==ADMIN_UID){$('authError').classList.add('active');return}$('main').classList.remove('hidden');$('tabs').classList.remove('hidden');try{await initCampaigns()}catch(e){console.error(e);say('campaignStatus','Não foi possível carregar o Firestore.',true)}});
+async function initCampaigns(){
+ const c=await getDocs(query(collection(db,'raffleCampaigns'),orderBy('createdAt','asc')));
+ campaigns=c.docs.map(x=>({id:x.id,...x.data()}));
+ if(!campaigns.length){
+  const ref=doc(collection(db,'raffleCampaigns'));
+  await setDoc(ref,{name:'Campanha principal',status:'active',createdAt:serverTimestamp(),legacy:true});
+  campaigns=[{id:ref.id,name:'Campanha principal',status:'active',legacy:true}];
+  await migrateLegacy(ref.id);
+ }
+ renderCampaigns();
+ const last=campaigns.find(x=>x.status==='active')||campaigns[campaigns.length-1];
+ if(last)await selectCampaign(last.id);
 }
-function renderPeople(){
- const q=$('search').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const rows=people.filter(p=>(p.name+' '+(p.handle||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));
- $('peopleList').innerHTML=rows.length?rows.map(p=>{
-  const nums=allNumbers.filter(n=>n.participantId===p.id&&n.active!==false);
-  return '<article class="person"><div><b>'+esc(p.name)+'</b><small>'+esc(p.handle||'Sem @')+' · '+nums.length+' número(s)</small><div class="numbers">'+nums.map(n=>'<span class="number">'+esc(n.number)+'</span>').join('')+'</div></div><div class="person-actions"><button class="small" data-edit="'+esc(p.id)+'">Editar</button><button class="small" data-add="'+esc(p.id)+'">+ Números</button><button class="small" data-remove-number="'+esc(p.id)+'">Excluir número</button><button class="small" data-delete="'+esc(p.id)+'">Excluir perfil</button></div></article>';
- }).join(''):'<p class="muted">Nenhum participante encontrado.</p>';
+async function migrateLegacy(id){
+ const [p,n,d,m]=await Promise.all([getDocs(collection(db,'raffleParticipants')),getDocs(collection(db,'raffleNumbers')),getDocs(collection(db,'raffleDraws')),getDoc(doc(db,'raffleMeta','counter'))]);
+ let max=0;
+ for(const snap of p.docs){if(!snap.data().campaignId)await updateDoc(snap.ref,{campaignId:id})}
+ for(const snap of n.docs){if(!snap.data().campaignId)await updateDoc(snap.ref,{campaignId:id});const v=Number(snap.data().number);if(Number.isFinite(v))max=Math.max(max,v)}
+ for(const snap of d.docs){if(!snap.data().campaignId)await updateDoc(snap.ref,{campaignId:id})}
+ await setDoc(doc(db,'raffleMeta','counter_'+id),{campaignId:id,nextNumber:Math.max(max+1,m.exists()?Number(m.data().nextNumber||1):1),updatedAt:serverTimestamp()});
 }
-function renderHistory(){
- const draws=window._draws||[];
- $('drawHistory').innerHTML=draws.length?draws.map(d=>'<div class="history-item"><b>'+esc(fmtDate(d.createdAt))+'</b><div>'+d.winners.map(w=>'<span class="number">'+esc(w.number)+'</span> '+esc(w.name)+' ('+esc(w.handle||'')+')').join(' · ')+'</div></div>').join(''):'<p class="muted">Nenhum sorteio realizado ainda.</p>';
+function renderCampaigns(){
+ $('campaignList').innerHTML=campaigns.length?campaigns.map(c=>'<article class="item"><div class="itemtop"><div><b>'+esc(c.name)+'</b><div class="muted">'+(c.status==='completed'?'Concluída':'Em andamento')+'</div></div><span class="pill '+(c.status==='completed'?'done':'')+'">'+(c.status==='completed'?'Concluída':'Ativa')+'</span></div><div class="actions"><button class="btn small primary" data-select="'+esc(c.id)+'">'+(activeCampaign?.id===c.id?'Selecionada':'Abrir campanha')+'</button><button class="btn small" data-rename="'+esc(c.id)+'">Renomear</button><button class="btn small danger" data-deletecampaign="'+esc(c.id)+'">Apagar</button></div></article>').join(''):'<div class="empty">Nenhuma campanha cadastrada.</div>';
 }
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('search').oninput=renderPeople;$('refresh').onclick=async()=>{try{await refreshAll();say('listStatus','Dados atualizados.')}catch(e){say('listStatus','Falha ao atualizar.',true)}};
-$('personForm').onsubmit=async e=>{
- e.preventDefault();const id=$('personId').value,name=$('personName').value.trim(),handle=$('personHandle').value.trim(),qty=Number($('personQty').value);
- if(!name||!Number.isInteger(qty)||qty<0||qty>400){say('formStatus','Confira o nome e a quantidade.',true);return}
- $('savePerson').disabled=true;
- try{
-  if(id){
-   await updateDoc(doc(db,'raffleParticipants',id),{name,handle,updatedAt:serverTimestamp()});
-   if(qty>0)await addNumbers(id,qty);
-   say('formStatus','Cadastro atualizado.');
-  }else{
-   if(qty<1)throw new Error('Informe pelo menos um número para um novo participante.');
-   const ref=doc(collection(db,'raffleParticipants'));
-   await runTransaction(db,async tx=>{
-    const counterRef=doc(db,'raffleMeta','counter'),counter=await tx.get(counterRef),start=counter.exists()?Number(counter.data().nextNumber||1):1;
-    tx.set(ref,{name,handle,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),numberCount:qty});
-    for(let i=0;i<qty;i++){const number=pad(start+i);tx.set(doc(db,'raffleNumbers',number),{number,participantId:ref.id,active:true,createdAt:serverTimestamp()})}
-    tx.set(counterRef,{nextNumber:start+qty,updatedAt:serverTimestamp()});
-   });
-   say('formStatus','Participante cadastrado e números gerados.');
-  }
-  resetForm();await refreshAll();
- }catch(err){console.error(err);say('formStatus',err.message||'Não foi possível salvar.',true)}
- finally{$('savePerson').disabled=false}
-};
-async function addNumbers(id,qty){
- await runTransaction(db,async tx=>{
-  const personRef=doc(db,'raffleParticipants',id),person=await tx.get(personRef);
-  if(!person.exists())throw new Error('Participante não encontrado.');
-  const counterRef=doc(db,'raffleMeta','counter'),counter=await tx.get(counterRef),start=counter.exists()?Number(counter.data().nextNumber||1):1;
-  for(let i=0;i<qty;i++){const number=pad(start+i);tx.set(doc(db,'raffleNumbers',number),{number,participantId:id,active:true,createdAt:serverTimestamp()})}
-  tx.update(personRef,{numberCount:Number(person.data().numberCount||0)+qty,updatedAt:serverTimestamp()});
-  tx.set(counterRef,{nextNumber:start+qty,updatedAt:serverTimestamp()});
- });
-}
-function resetForm(){$('personForm').reset();$('personId').value='';$('personQty').value=1;$('formTitle').textContent='Cadastrar participante';$('savePerson').textContent='Salvar participante';$('cancelEdit').classList.add('hidden')}
-$('cancelEdit').onclick=resetForm;
-$('peopleList').onclick=async e=>{
- const b=e.target.closest('button');if(!b)return;const p=people.find(x=>x.id===(b.dataset.edit||b.dataset.add||b.dataset.delete||b.dataset.removeNumber));if(!p)return;
- if(b.dataset.edit){$('personId').value=p.id;$('personName').value=p.name;$('personHandle').value=p.handle||'';$('personQty').value=0;$('formTitle').textContent='Editar participante';$('savePerson').textContent='Salvar alterações';$('cancelEdit').classList.remove('hidden');$('personForm').scrollIntoView({behavior:'smooth'});return}
- if(b.dataset.add){const qty=Number(prompt('Quantos novos números deseja adicionar?'));if(!Number.isInteger(qty)||qty<1||qty>400)return;try{await addNumbers(p.id,qty);await refreshAll();say('listStatus',qty+' número(s) adicionado(s).')}catch(err){say('listStatus',err.message||'Falha ao adicionar.',true)}return}
- if(b.dataset.removeNumber){const nums=allNumbers.filter(n=>n.participantId===p.id&&n.active!==false);if(!nums.length){say('listStatus','Este perfil não possui números ativos.',true);return}const chosen=prompt('Digite o número exato que deseja excluir:\n'+nums.map(n=>n.number).join(', '));if(!chosen)return;const target=nums.find(n=>n.number===chosen.trim());if(!target){say('listStatus','Número não encontrado.',true);return}askPassword('Excluir o número '+target.number+'?',async()=>{const batch=writeBatch(db);batch.delete(doc(db,'raffleNumbers',target.id));batch.update(doc(db,'raffleParticipants',p.id),{numberCount:Math.max(0,nums.length-1),updatedAt:serverTimestamp()});await batch.commit();await refreshAll();say('listStatus','Número excluído.')});return}
- if(b.dataset.delete){askPassword('Excluir o perfil e todos os seus números?',async()=>{const nums=allNumbers.filter(n=>n.participantId===p.id);for(let i=0;i<nums.length;i+=400){const batch=writeBatch(db);nums.slice(i,i+400).forEach(n=>batch.delete(doc(db,'raffleNumbers',n.id)));if(i===0)batch.delete(doc(db,'raffleParticipants',p.id));await batch.commit()}if(!nums.length)await deleteDoc(doc(db,'raffleParticipants',p.id));await refreshAll();say('listStatus','Perfil excluído.')})}
-};
-function askPassword(message,action){pendingAction=action;$('passwordText').textContent=message;$('actionPassword').value='';$('passwordStatus').textContent='';$('passwordModal').classList.remove('hidden');$('actionPassword').focus()}
-$('cancelPassword').onclick=()=>$('passwordModal').classList.add('hidden');
-$('passwordForm').onsubmit=async e=>{e.preventDefault();if($('actionPassword').value!=='123'){say('passwordStatus','Senha incorreta.',true);return}const action=pendingAction;$('passwordModal').classList.add('hidden');pendingAction=null;try{await action()}catch(err){console.error(err);say('listStatus',err.message||'Ação não concluída.',true)}};
-$('drawBtn').onclick=async()=>{
- const qty=Number($('winnerQty').value),pool=allNumbers.filter(n=>n.active!==false);
- if(!Number.isInteger(qty)||qty<1||qty>100){say('drawStatus','Escolha uma quantidade válida.',true);return}
- if(pool.length<qty){say('drawStatus','Não há números suficientes para essa quantidade de ganhadores.',true);return}
- $('drawBtn').disabled=true;$('drawResult').classList.remove('hidden');$('winners').classList.add('hidden');$('countdown').classList.remove('hidden');
- let count=5;$('countdown').textContent=count;
- const tick=()=>{count--;if(count>0){$('countdown').textContent=count;setTimeout(tick,1000)}else finishDraw(qty,pool)};
- setTimeout(tick,1000);
-};
-async function finishDraw(qty,pool){
- try{
-  const candidates=pool.slice(),selected=[];
-  for(let i=0;i<qty;i++){const random=new Uint32Array(1);crypto.getRandomValues(random);const index=random[0]%candidates.length;const n=candidates.splice(index,1)[0],p=people.find(x=>x.id===n.participantId);selected.push({number:n.number,participantId:n.participantId,name:p?.name||'Participante',handle:p?.handle||''})}
-  await addDoc(collection(db,'raffleDraws'),{winners:selected,createdAt:serverTimestamp()});
-  $('countdown').classList.add('hidden');$('winners').classList.remove('hidden');
-  $('winners').innerHTML=selected.map((w,i)=>'<div class="winner-item"><div class="eyebrow">GANHADOR '+(i+1)+'</div><div class="winner">'+esc(w.name)+'</div><div>'+esc(w.handle)+'</div><strong>Nº '+esc(w.number)+'</strong></div>').join('');
-  say('drawStatus','Sorteio concluído e salvo no histórico.');await refreshAll();
- }catch(e){console.error(e);say('drawStatus','Erro ao registrar o resultado. Tente novamente.',true)}
- finally{$('drawBtn').disabled=false}
-}
-
-const mobileCards={home:null,add:document.getElementById('personForm')?.closest('.card'),people:document.getElementById('peopleList')?.closest('.card'),numbers:document.getElementById('peopleList')?.closest('.card'),draw:document.getElementById('drawBtn')?.closest('.card')};
-function mobileScreen(name){
- document.body.classList.remove('draw-mode');
- const cards=Object.values(mobileCards).filter(Boolean);cards.forEach(x=>x.classList.add('mobile-hidden'));
- document.querySelectorAll('.mobile-nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===name));
- if(name==='home'){document.querySelector('.hero')?.classList.remove('mobile-hidden');document.querySelector('.stats')?.classList.remove('mobile-hidden');document.querySelector('.grid')?.classList.remove('mobile-hidden');document.querySelectorAll('.grid>.card').forEach(x=>x.classList.remove('mobile-hidden'));document.querySelectorAll('main>section.card').forEach(x=>x.classList.remove('mobile-hidden'));}
- else if(name==='add'){mobileCards.add?.classList.remove('mobile-hidden');document.querySelector('.hero')?.classList.add('mobile-hidden');document.querySelector('.stats')?.classList.add('mobile-hidden');document.querySelector('.grid')?.classList.remove('mobile-hidden');document.querySelector('.grid>.card:nth-child(2)')?.classList.add('mobile-hidden');document.querySelectorAll('main>section.card').forEach(x=>x.classList.add('mobile-hidden'));}
- else if(name==='people'||name==='numbers'){mobileCards.people?.classList.remove('mobile-hidden');document.querySelector('.hero')?.classList.add('mobile-hidden');document.querySelector('.stats')?.classList.add('mobile-hidden');document.querySelector('.grid')?.classList.add('mobile-hidden');document.querySelectorAll('main>section.card').forEach(x=>x.classList.add('mobile-hidden'));if(name==='numbers'){const h=mobileCards.people?.querySelector('h2');const p=mobileCards.people?.querySelector('p');if(h)h.textContent='Números da sorte';if(p)p.textContent='Números ativos organizados por participante.';document.getElementById('search').placeholder='Pesquisar participante';}else{const h=mobileCards.people?.querySelector('h2');const p=mobileCards.people?.querySelector('p');if(h)h.textContent='Participantes';if(p)p.textContent='Pesquise para editar ou adicionar números.';}}
- else if(name==='draw'){mobileCards.draw?.classList.remove('mobile-hidden');document.querySelector('.hero')?.classList.add('mobile-hidden');document.querySelector('.stats')?.classList.add('mobile-hidden');document.querySelector('.grid')?.classList.remove('mobile-hidden');document.querySelector('.grid>.card:first-child')?.classList.add('mobile-hidden');document.querySelectorAll('main>section.card').forEach(x=>x.classList.add('mobile-hidden'));}
-}
-document.getElementById('mobileNav')?.addEventListener('click',e=>{const b=e.target.closest('button[data-screen]');if(b)mobileScreen(b.dataset.screen)});
-document.getElementById('drawBtn')?.addEventListener('click',()=>{document.body.classList.add('draw-mode');document.getElementById('mobileNav')?.classList.add('mobile-hidden');document.getElementById('drawBtn')?.classList.add('mobile-hidden')});
-</script>
-</body></html>
+$('createCampaign').onclick=async()=>{const name=$('campaignName').value.trim();if(!name){say('campaignStatus','Digite o nome da campanha.',true);return}try{const ref=await addDoc(collection(db,'raffleCampaigns'),{name,status:'active',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});campaigns.push({id:ref.id,name,status:'active'});$('campaignName').value='';await selectCampaign(ref.id);renderCampaigns();showPage('participants')}catch(e){console.error(e);say('campaignStatus','Erro ao criar campanha.',true)}};
+$('campaignList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=campaigns.find(x=>x.id===(b.dataset.select||b.dataset.rename||b.dataset.deletecampaign));if(!c)return;if(b.dataset.select){await selectCampaign(c.id);showPage('participants')}else if(b.dataset.rename){const name=prompt('Novo nome da campanha:',c.name);if(name?.trim()){await updateDoc(doc(db,'raffleCampaigns',c.id),{name:name.trim(),updatedAt:serverTimestamp()});c.name=name.trim();renderCampaigns();if(activeCampaign?.id===c.id)updateCampaignLabels()}}else if(b.dataset.deletecampaign){confirmAction('Apagar campanha?','Esta ação apaga todos os participantes, números e resultados vinculados a esta campanha.',async()=>{await deleteCampaign(c.id);if(activeCampaign?.id===c.id){activeCampaign=null;people=[];numbers=[];draws=[]}campaigns=campaigns.filter(x=>x.id!==c.id);renderCampaigns();if(!activeCampaign&&campaigns[0])await selectCampaign(campaigns[0].id);showPage('campaigns')})}};
+async function selectCampaign(id){activeCampaign=campaigns.find(x=>x.id===id);if(!activeCampaign)return;const [p,n,d]=await Promise.all([getDocs(query(collection(db,'raffleParticipants'),where('campaignId','==',id))),getDocs(query(collection(db,'raffleNumbers'),where('campaignId','==',id))),getDocs(query(collection(db,'raffleDraws'),where('campaignId','==',id)))]);people=p.docs.map(x=>({id:x.id,...x.data()}));numbers=n.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.active!==false);draws=d.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));updateCampaignLabels();renderCampaigns();renderPeople();renderNumbers();renderResults()}
+function updateCampaignLabels(){$('activeCampaignLabel').textContent=activeCampaign?.name||'Selecione uma campanha.';$('drawCampaignName').textContent=activeCampaign?.name||'';$('completeCampaign').disabled=activeCampaign?.status==='completed';$('completeCampaign').textContent=activeCampaign?.status==='completed'?'Campanha concluída':'Marcar campanha concluída'}
+async function nextSequence(tx){const ref=doc(db,'raffleMeta','counter_'+campaignId()),snap=await tx.get(ref);let next=snap.exists()?Number(snap.data().nextNumber||1):1;if(!Number.isInteger(next)||next<1)throw new Error('Contador inválido.');return {ref,next}}
+$('personForm').onsubmit=async e=>{e.preventDefault();if(!activeCampaign)return;if(activeCampaign.status==='completed'){say('personStatus','Esta campanha já foi concluída.',true);return}const id=$('personId').value,name=$('personName').value.trim(),handle=$('personHandle').value.trim(),qty=Number($('personQty').value);if(!name||!Number.isInteger(qty)||qty<1||qty>400){say('personStatus','Confira os dados e a quantidade (1 a 400).',true);return}$('savePerson').disabled=true;try{if(id){await updateDoc(doc(db,'raffleParticipants',id),{name,handle,updatedAt:serverTimestamp()});await appendNumbers(id,qty)}else{const ref=doc(collection(db,'raffleParticipants'));await runTransaction(db,async tx=>{const seq=await nextSequence(tx);tx.set(ref,{name,handle,campaignId:campaignId(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});for(let i=0;i<qty;i++){const number=pad(seq.next+i);tx.set(doc(db,'raffleNumbers',campaignId()+'_'+number),{number,participantId:ref.id,campaignId:campaignId(),active:true,createdAt:serverTimestamp()})}tx.set(seq.ref,{campaignId:campaignId(),nextNumber:seq.next+qty,updatedAt:serverTimestamp()})})}resetPersonForm();await selectCampaign(campaignId());say('personStatus','Cadastro salvo na nuvem.')}catch(err){console.error(err);say('personStatus',err.message||'Não foi possível salvar.',true)}finally{$('savePerson').disabled=false}};
+async function appendNumbers(id,qty){await runTransaction(db,async tx=>{const personRef=doc(db,'raffleParticipants',id),p=await tx.get(personRef);if(!p.exists()||p.data().campaignId!==campaignId())throw new Error('Participante não encontrado nesta campanha.');const seq=await nextSequence(tx);for(let i=0;i<qty;i++){const number=pad(seq.next+i);tx.set(doc(db,'raffleNumbers',campaignId()+'_'+number),{number,participantId:id,campaignId:campaignId(),active:true,createdAt:serverTimestamp()})}tx.set(seq.ref,{campaignId:campaignId(),nextNumber:seq.next+qty,updatedAt:serverTimestamp()});tx.update(personRef,{updatedAt:serverTimestamp()})})}
+function resetPersonForm(){$('personForm').reset();$('personId').value='';$('personQty').value=1;$('personFormTitle').textContent='Adicionar participante';$('savePerson').textContent='Salvar participante';$('cancelEdit').classList.add('hidden')}
+$('cancelEdit').onclick=resetPersonForm;
+function renderPeople(){const q=$('peopleSearch').value.toLowerCase().trim(),rows=people.filter(p=>(p.name+' '+(p.handle||'')).toLowerCase().includes(q));$('peopleList').innerHTML=rows.length?rows.map(p=>{const nums=numbers.filter(n=>n.participantId===p.id);return '<article class="item"><div class="itemtop"><div><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.handle||'Sem Instagram')+' · '+nums.length+' número(s)</div></div><span class="pill">'+nums.length+' nº</span></div><div class="actions"><button class="btn small" data-edit="'+esc(p.id)+'">Editar</button><button class="btn small" data-add="'+esc(p.id)+'">+ Números</button><button class="btn small danger" data-delperson="'+esc(p.id)+'">Excluir</button></div></article>'}).join(''):'<div class="empty">Nenhum participante encontrado.</div>'}
+$('peopleSearch').oninput=renderPeople;
+$('peopleList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const p=people.find(x=>x.id===(b.dataset.edit||b.dataset.add||b.dataset.delperson));if(!p)return;if(b.dataset.edit){$('personId').value=p.id;$('personName').value=p.name;$('personHandle').value=p.handle||'';$('personQty').value=1;$('personFormTitle').textContent='Editar participante e adicionar números';$('savePerson').textContent='Salvar alterações';$('cancelEdit').classList.remove('hidden');showPage('participants');$('personName').focus()}else if(b.dataset.add){const qty=Number(prompt('Quantos números novos deseja adicionar?'));if(Number.isInteger(qty)&&qty>0&&qty<=400){try{await appendNumbers(p.id,qty);await selectCampaign(campaignId())}catch(err){alert(err.message)}}}else if(b.dataset.delperson){confirmAction('Excluir participante?','O perfil e todos os números dele serão apagados. A sequência da campanha não será reutilizada.',async()=>{await deleteParticipant(p.id);await selectCampaign(campaignId())})}};
+async function deleteParticipant(id){const refs=numbers.filter(n=>n.participantId===id);for(let i=0;i<refs.length;i+=450){const batch=writeBatch(db);refs.slice(i,i+450).forEach(n=>batch.delete(doc(db,'raffleNumbers',n.id)));if(i===0)batch.delete(doc(db,'raffleParticipants',id));await batch.commit()}if(!refs.length)await deleteDoc(doc(db,'raffleParticipants',id))}
+function renderNumbers(){const q=$('numbersSearch').value.toLowerCase().trim(),rows=numbers.filter(n=>{const p=people.find(x=>x.id===n.participantId);return (n.number+' '+(p?.name||'')+' '+(p?.handle||'')).toLowerCase().includes(q)});$('numbersCount').textContent=rows.length+' número(s)';$('numbersList').innerHTML=rows.length?rows.map(n=>{const p=people.find(x=>x.id===n.participantId);return '<div class="number"><strong>'+esc(n.number)+'</strong><small>'+esc(p?.name||'Sem cadastro')+'</small><button class="btn small danger" style="margin-top:6px;padding:5px" data-delnum="'+esc(n.id)+'">Apagar</button></div>'}).join(''):'<div class="empty" style="grid-column:1/-1">Nenhum número.</div>'}
+$('numbersSearch').oninput=renderNumbers;
+$('numbersList').onclick=e=>{const b=e.target.closest('[data-delnum]');if(!b)return;const n=numbers.find(x=>x.id===b.dataset.delnum);if(!n)return;confirmAction('Apagar número '+n.number+'?','Este número será removido e não será reutilizado.',async()=>{await deleteDoc(doc(db,'raffleNumbers',n.id));await selectCampaign(campaignId())})};
+function renderResults(){$('resultsList').innerHTML=draws.length?draws.map(d=>'<article class="item"><div class="itemtop"><b>'+esc(d.campaignName||activeCampaign?.name||'Sorteio')+'</b><span class="pill done">Concluído</span></div><div class="muted">'+esc(d.createdAt?.toDate?d.createdAt.toDate().toLocaleString('pt-BR'):'')+'</div>'+d.winners.map(w=>'<p style="margin:9px 0 0"><strong style="color:var(--gold);font:700 18px ui-monospace,monospace">'+esc(w.number)+'</strong> · '+esc(w.name)+' <span class="muted">'+esc(w.handle||'')+'</span></p>').join('')+'<div class="actions"><button class="btn small danger" data-deldraw="'+esc(d.id)+'">Apagar resultado</button></div></article>').join(''):'<div class="empty">Nenhum resultado salvo nesta campanha.</div>'}
+$('resultsList').onclick=e=>{const b=e.target.closest('[data-deldraw]');if(!b)return;confirmAction('Apagar este resultado?','O registro do sorteio será removido permanentemente.',async()=>{await deleteDoc(doc(db,'raffleDraws',b.dataset.deldraw));await selectCampaign(campaignId())})};
+$('completeCampaign').onclick=()=>{if(!activeCampaign)return;confirmAction('Concluir campanha?','A campanha ficará marcada como concluída e não aceitará novos cadastros.',async()=>{await updateDoc(doc(db,'raffleCampaigns',campaignId()),{status:'completed',completedAt:serverTimestamp()});activeCampaign.status='completed';campaigns=campaigns.map(c=>c.id===campaignId()?activeCampaign:c);updateCampaignLabels();renderCampaigns()})};
+$('clearCampaign').onclick=()=>{if(!activeCampaign)return;confirmAction('Apagar todos os dados?','Serão apagados todos os participantes, números e resultados desta campanha. A campanha continuará criada e vazia.',async()=>{await clearCampaignData(campaignId());await selectCampaign(campaignId())})};
+async function clearCampaignData(id){for(const col of ['raffleParticipants','raffleNumbers','raffleDraws']){const snap=await getDocs(query(collection(db,col),where('campaignId','==',id)));for(let i=0;i<snap.docs.length;i+=450){const batch=writeBatch(db);snap.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit()}}await setDoc(doc(db,'raffleMeta','counter_'+id),{campaignId:id,nextNumber:1,updatedAt:serverTimestamp()});}
+async function deleteCampaign(id){await clearCampaignData(id);await deleteDoc(doc(db,'raffleMeta','counter_'+id));await deleteDoc(doc(db,'raffleCampaigns',id))}
+function confirmAction(title,message,action){pending=action;$('modalTitle').textContent=title;$('modalText').textContent=message;$('confirmPassword').value='';say('confirmStatus','');$('confirmModal').classList.remove('hidden')}
+$('cancelConfirm').onclick=()=>$('confirmModal').classList.add('hidden');
+$('confirmForm').onsubmit=async e=>{e.preventDefault();if($('confirmPassword').value!=='123'){say('confirmStatus','Senha incorreta.',true);return}const action=pending;$('confirmModal').classList.add('hidden');pending=null;try{await action()}catch(err){console.error(err);alert('Não foi possível concluir: '+(err.message||err))}};
+$('openStage').onclick=()=>{if(!activeCampaign)return;if(activeCampaign.status==='completed'){say('drawStatus','Esta campanha já foi concluída.',true);return}const qty=Number($('winnerQty').value);if(!Number.isInteger(qty)||qty<1||qty>100||numbers.length<qty){say('drawStatus','Quantidade inválida ou números insuficientes.',true);return}stageWinnersQty=qty;resetStage();$('stage').classList.add('open');$('topbar').classList.add('hidden');$('tabs').classList.add('hidden');startStage()};
+let stageWinnersQty=1;
+function resetStage(){$('stageCaption').textContent='SORTEIO EM ANDAMENTO';$('stageNumber').textContent='5';$('stageNumber').classList.remove('hidden');$('stageWinner').classList.add('hidden');$('stageHandle').classList.add('hidden');$('stageSub').textContent='O RESULTADO ESTÁ CHEGANDO'}
+function startStage(){let n=5;$('stageNumber').textContent=n;stageTimer=setInterval(()=>{n--;if(n>0){$('stageNumber').textContent=n}else{clearInterval(stageTimer);stageTimer=null;finishDraw()}},1000)}
+async function finishDraw(){try{const candidates=numbers.slice(),selected=[];for(let i=0;i<stageWinnersQty;i++){const rand=new Uint32Array(1);crypto.getRandomValues(rand);const idx=rand[0]%candidates.length,n=candidates.splice(idx,1)[0],p=people.find(x=>x.id===n.participantId);selected.push({number:n.number,participantId:n.participantId,name:p?.name||'Participante',handle:p?.handle||''})}await addDoc(collection(db,'raffleDraws'),{campaignId:campaignId(),campaignName:activeCampaign.name,winners:selected,createdAt:serverTimestamp()});$('stageCaption').textContent=selected.length>1?'NÚMEROS VENCEDORES':'NÚMERO VENCEDOR';$('stageNumber').classList.add('hidden');$('stageWinner').classList.remove('hidden');$('stageHandle').classList.remove('hidden');$('stageWinner').innerHTML=selected.map(w=>'<div style="margin:0 0 18px"><div style="font:800 clamp(44px,12vw,66px) ui-monospace,monospace;color:var(--gold)">'+esc(w.number)+'</div>'+esc(w.name)+'</div>').join('');$('stageHandle').textContent=selected.map(w=>w.handle).filter(Boolean).join(' · ');$('stageSub').textContent='PARABÉNS AOS GANHADORES';await selectCampaign(campaignId())}catch(e){console.error(e);$('stageCaption').textContent='ERRO AO REALIZAR SORTEIO';$('stageSub').textContent='Verifique a conexão e tente novamente.'}}
+$('closeStage').onclick=()=>{if(stageTimer)clearInterval(stageTimer);$('stage').classList.remove('open');$('topbar').classList.remove('hidden');$('tabs').classList.remove('hidden');showPage('draw')};
+</script></body></html>
