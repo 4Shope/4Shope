@@ -57,6 +57,19 @@ service cloud.firestore {
         && request.resource.data.createdAt <= request.time.toMillis() + 600000;
       allow update: if false;
     }
+    // Dados do sorteio: acesso exclusivo à conta administradora autenticada.
+    match /raffleParticipants/{participantId} {
+      allow read, create, update, delete: if admin();
+    }
+    match /raffleNumbers/{numberId} {
+      allow read, create, update, delete: if admin();
+    }
+    match /raffleMeta/{metaId} {
+      allow read, create, update, delete: if admin();
+    }
+    match /raffleDraws/{drawId} {
+      allow read, create, update, delete: if admin();
+    }
     match /{document=**} {
       allow read, write: if false;
     }
