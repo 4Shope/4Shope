@@ -58,6 +58,9 @@ service cloud.firestore {
       allow update: if false;
     }
     // Dados do sorteio: acesso exclusivo à conta administradora autenticada.
+    match /raffleCampaigns/{campaignId} {
+      allow read, create, update, delete: if admin();
+    }
     match /raffleParticipants/{participantId} {
       allow read, create, update, delete: if admin();
     }
