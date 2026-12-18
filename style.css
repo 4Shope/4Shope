@@ -642,37 +642,3 @@ body img{ -webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-
  .admin-sidebar .admin-exit{margin-top:auto;padding-top:14px}
  .admin-menu-open .admin-menu-toggle{visibility:hidden;pointer-events:none}
 }
-
-
-/* Vitrines horizontais por categoria na página inicial */
-.category-shelves{display:grid;gap:38px;margin:34px 0 10px}
-.category-shelf{min-width:0}
-.shelf-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 17px}
-.shelf-heading h2{font-family:Manrope,sans-serif;font-size:clamp(22px,2.6vw,31px);letter-spacing:-.05em;line-height:1.2;margin:7px 0}
-.shelf-heading p{font-size:12px;color:var(--muted);margin:0}
-.shelf-controls{display:flex;align-items:center;gap:8px;flex:none}
-.shelf-controls .text-link{padding:0 8px 0 0}
-.shelf-arrow{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
-.shelf-arrow:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.shelf-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,calc((100% - 54px)/4));gap:18px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-padding:2px;overscroll-behavior-inline:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.shelf-track>.product-card{width:100%;min-width:0;scroll-snap-align:start}
-.shelf-track .product-info{padding:12px}
-.shelf-track .product-title{font-size:12px}
-.shelf-track .product-price{font-size:18px}
-.shelf-track .product-action{padding:9px 7px;font-size:10px}
-@media(max-width:900px){.shelf-track{grid-auto-columns:minmax(0,calc((100% - 36px)/3));gap:14px}}
-@media(max-width:650px){
- .category-shelves{gap:29px;margin-top:28px}
- .shelf-heading{align-items:center;gap:8px;margin-bottom:12px}
- .shelf-heading h2{font-size:22px}
- .shelf-heading p{font-size:10px}
- .shelf-controls{gap:5px}
- .shelf-controls .text-link{font-size:10px;padding-right:3px}
- .shelf-arrow{width:32px;height:32px;font-size:21px}
- .shelf-track{grid-auto-columns:minmax(0,68%);gap:12px;padding-bottom:12px}
- .shelf-track .product-info{padding:10px}
- .shelf-track .product-title{font-size:11px;min-height:34px;margin:6px 0 9px}
- .shelf-track .product-price{font-size:17px}
- .shelf-track .product-action{margin-top:9px;padding:9px 6px;font-size:10px}
-}
-@media(max-width:380px){.shelf-track{grid-auto-columns:minmax(0,76%)}}
